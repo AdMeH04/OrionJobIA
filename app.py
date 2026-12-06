@@ -148,9 +148,8 @@ if not st.session_state.iniciada:
                 st.rerun()
 
             except Exception as e:
-                 st.error(f"Error de Gemini: {type(e).__name__}")
-                 print(e)
-
+                st.error(f"Error de Gemini: {getattr(e, 'code', 'Desconocido')}")
+                print(e)
 # 8. MOSTRAR HISTORIAL
 
 for mensaje in st.session_state.messages:

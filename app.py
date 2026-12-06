@@ -2,6 +2,7 @@ import streamlit as st
 from google import genai
 from google.genai import types
 import json
+import streamlit as st
 
 # 1. CONFIGURACIÓN DE LA PÁGINA
 
@@ -146,8 +147,9 @@ if not st.session_state.iniciada:
                 st.session_state.iniciada = True
                 st.rerun()
 
-            except Exception:
-                st.error("No se pudo conectar con Gemini. Intenta nuevamente.")
+            except Exception as e:
+                 st.error(f"Error de Gemini: {type(e).__name__}")
+                 print(e)
 
 # 8. MOSTRAR HISTORIAL
 
